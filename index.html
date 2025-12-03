@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>AR Spartan Viewer</title>
+    <meta charset="utf-8">
+    <meta name="description" content="Spartan armor in AR with model-viewer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo">🛡️</span>
+        <div class="brand-text">
+          <h1>Spartan AR Viewer</h1>
+          <p>Explora el modelo en 3D o en Realidad Aumentada</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="viewer-card glass">
+        <div class="viewer-header">
+          <h2>Modelo 3D — Spartan Armour MKV</h2>
+          <p>Usa el mouse o tu dedo para rotar, hacer zoom y mover el modelo.</p>
+        </div>
+
+        <!-- Visor principal -->
+        <model-viewer
+          src="models/black_dragon_with_idle_animation.glb"
+          ar
+          ar-modes="scene-viewer webxr quick-look"
+          camera-controls
+          autoplay
+          shadow-intensity="1"
+          shadow-softness="0.6"
+          interaction-prompt="none"
+          class="viewer-3d">
+
+          <div class="progress-bar hide" slot="progress-bar">
+            <div class="update-bar"></div>
+          </div>
+
+          <button slot="ar-button" id="ar-button">
+            Ver en tu espacio
+          </button>
+
+          <div id="ar-prompt">
+            <img src="ar_hand_prompt.png" alt="Mueve tu teléfono para escanear el área">
+          </div>
+        </model-viewer>
+
+        <div class="viewer-footer">
+          <div class="hint">
+            <span class="dot"></span>
+            <span>Desliza para rotar • Pellizca para hacer zoom • Arrastra con dos dedos para mover</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-card glass">
+        <h3>Detalles del modelo</h3>
+        <ul>
+          <li><strong>Tipo:</strong> Armadura Spartan MKV</li>
+          <li><strong>Modo:</strong> Visualización 3D y AR</li>
+          <li><strong>Controles:</strong> Rotar, zoom, pan</li>
+        </ul>
+
+        <h3>Cómo usar AR</h3>
+        <ol>
+          <li>Abre esta página desde tu dispositivo móvil compatible.</li>
+          <li>Toca el botón <strong>“Ver en tu espacio”</strong>.</li>
+          <li>Escanea el piso o una superficie plana.</li>
+          <li>Coloca al Spartan en tu habitación y acércate para ver los detalles.</li>
+        </ol>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Proyecto AR • Three / &lt;model-viewer&gt; Edgar Hernandez Mendoza</span>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  </body>
+</html>
